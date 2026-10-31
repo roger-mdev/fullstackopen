@@ -4,7 +4,7 @@ const initialBlogs = [
   {
     title: "Test title 1",
     author: "Test author 1",
-    url: "test/url2.com",
+    url: "test/url1.com",
     likes: 1
   },
   {
@@ -28,6 +28,13 @@ const initialUsers = [
   }
 ]
 
+const usersForLoginTest = {
+  name: "Kyle CunningHam",
+  username: "kcn",
+  password: "kcPassword",
+}
+
+
 const nonExistingId = async () => {
   const blog = new Blog({})
   await blog.save()
@@ -42,5 +49,5 @@ const blogsInDb = async () => {
 }
 
 module.exports = {
-  initialBlogs, nonExistingId, blogsInDb, initialUsers,
+  initialBlogs, nonExistingId, blogsInDb, initialUsers, usersForLoginTest,
 }

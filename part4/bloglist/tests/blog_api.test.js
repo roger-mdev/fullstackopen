@@ -5,12 +5,20 @@ const assert = require('node:assert')
 const app = require('../app')
 const helper = require('./test_helper')
 const Blog = require('../models/blog')
+const User = require('../models/user')
+const jwt = require('jsonwebtoken')
 
 const api = supertest(app)
 
+let token
+
 beforeEach(async () => {
   await Blog.deleteMany({})
-  await Blog.insertMany(helper.initialBlogs)
+  await User.deleteMany({})
+  const user = await User.create(helper.initialUsers[0]) 
+  token = jwt.sign({ user: user.username, id: user._id }, process.env.SECRET)
+  const blogs = helper.initialBlogs.map(b => ({...b, user: user._id}))
+  await Blog.insertMany(blogs)
 })
 
 describe('HTTP GET req to /api/blogs url', () => {
@@ -35,6 +43,7 @@ describe('HTTP GET req to /api/blogs url', () => {
 
 describe("HTTP POST test to /api/blogs url", () => {
   const newLength = helper.initialBlogs.length + 1
+
   const newBlog = {
     title: `test title ${newLength}`,
     author: `test author ${newLength}`,
@@ -50,6 +59,7 @@ describe("HTTP POST test to /api/blogs url", () => {
   test("HTTP post is successful", async () => {
     await api
       .post('/api/blogs')
+      .set('Authorization', `Bearer ${token}`)
       .send(newBlog)
       .expect(201)
     
@@ -59,6 +69,7 @@ describe("HTTP POST test to /api/blogs url", () => {
   test("length updated", async () => {
     await api
       .post('/api/blogs')
+      .set('Authorization', `Bearer ${token}`)
       .send(newBlog)
 
     const res = await helper.blogsInDb() 
@@ -67,10 +78,18 @@ describe("HTTP POST test to /api/blogs url", () => {
   })
 
   test('missing required fields resolve 400', async () => {
-  await api
-    .post('/api/blogs')
-    .send(badBlog)
-    .expect(400)
+    await api
+      .post('/api/blogs')
+      .set('Authorization', `Bearer ${token}`)
+      .send(badBlog)
+      .expect(400)
+  })
+
+  test('token not provided', async () => {
+    await api
+      .post('/api/blogs')
+      .send(newBlog)
+      .expect(401)
   })
 
 })
@@ -86,6 +105,7 @@ describe('Blog with missing likes property', () => {
   test('missing likes field accounted for', async () => {
     const res = await api
       .post('/api/blogs')
+      .set('Authorization', `Bearer ${token}`)
       .send(likeLessBlog)
       .expect(201)
 
@@ -95,10 +115,11 @@ describe('Blog with missing likes property', () => {
 
 describe('HTTP delete request', () => {
   test('deleting one blog', async () => {
-    const blogs = await helper.blogsInDb()
+    const blogs = await Blog.find({})
     const blogToDelete = blogs[0]
     await api
       .delete(`/api/blogs/${blogToDelete.id}`)
+      .set('Authorization', `Bearer ${token}`)
       .expect(204)
     
     const blogsAfter = await helper.blogsInDb()
