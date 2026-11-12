@@ -1,0 +1,53 @@
+const Blog = require('../models/blog')
+
+const initialBlogs = [
+  {
+    title: "Test title 1",
+    author: "Test author 1",
+    url: "test/url1.com",
+    likes: 1
+  },
+  {
+    title: "Test title 2",
+    author: "Test author 2",
+    url: "test/url2.com",
+    likes: 2
+  },
+]
+
+const initialUsers = [
+  {
+    name: "Arto Hellas",
+    username: "hellas",
+    passwordHash: "123"
+  },
+  {
+    name: "Matti Luukkainen",
+    username: "mluukkai",
+    passwordHash: "321"
+  }
+]
+
+const usersForLoginTest = {
+  name: "Kyle CunningHam",
+  username: "kcn",
+  password: "kcPassword",
+}
+
+
+const nonExistingId = async () => {
+  const blog = new Blog({})
+  await blog.save()
+  await blog.deleteOne()
+
+  return blog._id.toString()
+}
+
+const blogsInDb = async () => {
+  const blogs = await Blog.find({})
+  return blogs.map(blog => blog.toJSON())
+}
+
+module.exports = {
+  initialBlogs, nonExistingId, blogsInDb, initialUsers, usersForLoginTest,
+}
