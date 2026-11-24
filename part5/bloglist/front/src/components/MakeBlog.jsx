@@ -2,7 +2,7 @@ import { useState } from "react"
 import blogServices from "../services/blogs"
 import { makeNote } from "../services/note"
 
-const MakeBlogs = ({ setBlogs }) => {
+const MakeBlogs = ({ setBlogs, ref}) => {
   const [ title, setTitle ] = useState('')
   const [ author, setAuthor ] = useState('')
   const [ url, setUrl ] = useState('https://example.com')
@@ -18,6 +18,7 @@ const MakeBlogs = ({ setBlogs }) => {
       const loggedUserJSON = JSON.parse(window.localStorage.getItem('loggedBlogUser'))
       const token = `Bearer ${loggedUserJSON.token}`
       await blogServices.createBlog( blog, token )
+      ref.current.handleToggle()
       setBlogs(blogs => blogs.concat(blog))
       setTitle('')
       setAuthor('')
