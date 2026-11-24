@@ -1,6 +1,7 @@
 import { useState } from "react"
+import axios from 'axios'
 
-const Blog = ({ blog }) => {
+const Blog = ({ blog, updateBlogs }) => {
   const [view, setView] = useState(false)
   
   const blogStyle = {
@@ -15,12 +16,26 @@ const Blog = ({ blog }) => {
     setView(!view)
   }
 
+  const likeBlog = async () => {
+  await axios.patch(
+    `/api/blogs/${blog.id}`,
+    {likes: blog.likes+1}
+  )
+  updateBlogs()
+}
+
   const display = () => {
     return view 
       ? <div style={blogStyle}>
-          <b>{blog.title}: {blog.author} <button onClick={updateView}>hide</button></b>
+          <b>
+            {blog.title}: {blog.author} 
+            <button onClick={updateView}>hide</button>
+          </b>
           <p>{blog.url}</p>
-          <p>likes: {blog.likes} <button>like</button></p>
+          <p>
+            likes: {blog.likes} 
+            <button onClick={likeBlog}>like</button>
+          </p>
           <p>{blog.user.name}</p>
         </div>
       

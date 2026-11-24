@@ -1,10 +1,11 @@
-import { useState, useEffect, useSyncExternalStore } from 'react'
+import { useState, useEffect, useSyncExternalStore, useRef } from 'react'
 import Blog from './components/Blog'
 import Login from './components/Login'
 import Logout from './components/Logout'
 import MakeBlogs from './components/MakeBlog'
 import blogService from './services/blogs'
 import Status from './components/Status'
+import ToggleAble from './components/ToggleAble'
 import { subscribe, getSnapshot, } from './services/note'
 
 const App = () => {
@@ -12,10 +13,16 @@ const App = () => {
   const [user, setUser] = useState(null)
   const notification = useSyncExternalStore(subscribe, getSnapshot)
 
-  useEffect(() => {
+  const createBlogRef = useRef()
+
+  const updateBlogs = () => {
     blogService.getAll().then(blogs =>
       setBlogs( blogs )
     )  
+  }
+
+  useEffect(() => {
+    updateBlogs()
   }, [])
 
   useEffect(() => {
@@ -31,7 +38,7 @@ const App = () => {
 
   }, [])
 
-  const loginView = () => {
+  const blogView = () => {
     return (
       <div>
         <h2>Blogs</h2>
@@ -39,15 +46,17 @@ const App = () => {
         <p>{user.name} logged in 
           <Logout setUser={setUser} /></p>
         <h2>create new</h2>
-        <MakeBlogs setBlogs={setBlogs} />
+        <ToggleAble buttonLabel="create new blog" ref={createBlogRef}>
+          <MakeBlogs setBlogs={setBlogs} ref={createBlogRef}/>
+        </ToggleAble>
         {blogs.map(blog =>
-          <Blog key={blog.id} blog={blog} />
+          <Blog key={blog.id} blog={blog} updateBlogs={updateBlogs} />
         )}
       </div>
     )
   }
 
-  const blogView = () => {
+  const loginView = () => {
     return (
       <div>
         <h2>log in to application</h2>
@@ -59,8 +68,8 @@ const App = () => {
 
   return (
     <div>
-      {user && loginView()}
-      {!user && blogView()}
+      {!user && loginView()}
+      {user && blogView()}
     </div>
   )
 }
