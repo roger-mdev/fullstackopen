@@ -4,7 +4,7 @@ let timeoutId = null
 
 export const subscribe = (l) => {
   listeners.add(l)
-  return () => listeners.delete(l) 
+  return () => listeners.delete(l)
 }
 export const getSnapshot = () => state
 
@@ -16,13 +16,12 @@ const notify = () => {
 
 export const makeNote = (n, t, timeout) => {
   clearTimeout(timeoutId)
-  state = {note: n, type: t}
-  console.log(`makeNote running `, state.note)
+  state = { note: n, type: t }
   notify()
-  timeoutId = setTimeout(() => { 
-      state = {note: null, type: null}
-      notify()
-    }, timeout)
+  timeoutId = setTimeout(() => {
+    state = { note: null, type: null }
+    notify()
+  }, timeout)
 }
 
 export default makeNote

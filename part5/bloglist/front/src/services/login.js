@@ -7,7 +7,7 @@ const login = async credentials => {
     const res = await axios.post(baseUrl, credentials)
     return res.data
   } catch (error) {
-    if (error.response?.status === 401) { makeNote("wrong username or password", "failure", 3000) }
+    if (error.response?.status === 401) { makeNote('wrong username or password', 'failure', 3000) }
   }
 }
 

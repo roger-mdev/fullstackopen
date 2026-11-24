@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { makeNote } from "./note"
+import { makeNote } from './note'
 const baseUrl = '/api/blogs'
 
 const getAll = async () => {
@@ -21,4 +21,4 @@ export const createBlog = async (blog, token) => {
   return response.headers
 }
 
-export default { getAll, createBlog}
+export default { getAll, createBlog }

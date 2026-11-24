@@ -1,5 +1,5 @@
 const Logout = ({ setUser }) => {
-  
+
   const onLogout = () => {
     window.localStorage.removeItem('loggedBlogUser')
     setUser(null)

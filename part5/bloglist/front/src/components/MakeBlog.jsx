@@ -1,8 +1,8 @@
-import { useState } from "react"
-import blogServices from "../services/blogs"
-import { makeNote } from "../services/note"
+import { useState } from 'react'
+import blogServices from '../services/blogs'
+import { makeNote } from '../services/note'
 
-const MakeBlogs = ({ setBlogs, ref}) => {
+const MakeBlogs = ({ setBlogs, ref }) => {
   const [ title, setTitle ] = useState('')
   const [ author, setAuthor ] = useState('')
   const [ url, setUrl ] = useState('https://example.com')
@@ -32,24 +32,24 @@ const MakeBlogs = ({ setBlogs, ref}) => {
   return (
     <div>
       <form onSubmit={handleCreate}>
-        <div>  
+        <div>
           <label>title:</label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             value={title}
             onChange={({ target }) => setTitle(target.value)} />
         </div>
-        <div>  
+        <div>
           <label>author:</label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             value={author}
             onChange={({ target }) => setAuthor(target.value)} />
         </div>
-        <div>  
+        <div>
           <label>url:</label>
-          <input 
-            type="url" 
+          <input
+            type="url"
             value={url}
             onChange={({ target }) => setUrl(target.value)} />
         </div>

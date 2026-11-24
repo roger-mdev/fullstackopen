@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState } from 'react'
 import loginService from '../services/login'
 
 const Login = ({ setUser }) => {
@@ -7,11 +7,11 @@ const Login = ({ setUser }) => {
 
   const handleLogin = async (event) => {
     event.preventDefault()
-    try { 
+    try {
       const user = await loginService.login({ username, password })
       if (user) {
         window.localStorage.setItem(
-        'loggedBlogUser', JSON.stringify(user)
+          'loggedBlogUser', JSON.stringify(user)
         )
       }
       setUser(user)
@@ -21,7 +21,7 @@ const Login = ({ setUser }) => {
       console.log(error)
     }
   }
-  
+
   return (
     <div>
       <form onSubmit={handleLogin}>

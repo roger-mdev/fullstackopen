@@ -15,10 +15,13 @@ const App = () => {
 
   const createBlogRef = useRef()
 
-  const updateBlogs = () => {
-    blogService.getAll().then(blogs =>
-      setBlogs( blogs )
-    )  
+  const updateBlogs = async () => {
+    const blogs = await blogService.getAll()
+    const blogsSorted = blogs.sort((blogA, blogB) => {
+      return blogB.likes - blogA.likes
+    })
+    console.log('sorted blogs', blogsSorted)
+    setBlogs(blogsSorted)
   }
 
   useEffect(() => {
@@ -43,7 +46,7 @@ const App = () => {
       <div>
         <h2>Blogs</h2>
         {notification.note && <Status status={notification} />}
-        <p>{user.name} logged in 
+        <p>{user.name} logged in
           <Logout setUser={setUser} /></p>
         <h2>create new</h2>
         <ToggleAble buttonLabel="create new blog" ref={createBlogRef}>
