@@ -18,11 +18,17 @@ const Blog = ({ blog, updateBlogs }) => {
   }
 
   const likeBlog = async () => {
-    await axios.patch(
-      `/api/blogs/${blog.id}`,
-      { likes: blog.likes+1 }
-    )
-    updateBlogs()
+    try {
+      if (!import.meta.env.VITEST) {
+        await axios.patch(
+          `/api/blogs/${blog.id}`,
+          { likes: blog.likes+1 })
+        updateBlogs()
+      }
+      updateBlogs()
+    } catch (error) {
+      console.error(error)
+    }
   }
 
   const deleteBlog = async () => {

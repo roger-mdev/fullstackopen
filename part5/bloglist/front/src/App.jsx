@@ -2,8 +2,9 @@ import { useState, useEffect, useSyncExternalStore, useRef } from 'react'
 import Blog from './components/Blog'
 import Login from './components/Login'
 import Logout from './components/Logout'
-import MakeBlogs from './components/MakeBlog'
-import blogService from './services/blogs'
+import MakeBlogs from './components/MakeBlogs'
+import blogServices from './services/blogs'
+import makeNote from './services/note'
 import Status from './components/Status'
 import ToggleAble from './components/ToggleAble'
 import { subscribe, getSnapshot, } from './services/note'
@@ -14,9 +15,10 @@ const App = () => {
   const notification = useSyncExternalStore(subscribe, getSnapshot)
 
   const createBlogRef = useRef()
+  const blogFormRef = useRef()
 
   const updateBlogs = async () => {
-    const blogs = await blogService.getAll()
+    const blogs = await blogServices.getAll()
     const blogsSorted = blogs.sort((blogA, blogB) => {
       return blogB.likes - blogA.likes
     })
@@ -41,6 +43,18 @@ const App = () => {
 
   }, [])
 
+  const createBlog = async (blogObject) => {
+    try {
+      const loggedUserJSON = JSON.parse(window.localStorage.getItem('loggedBlogUser'))
+      const token = `Bearer ${loggedUserJSON.token}`
+      const created = await blogServices.createBlog(blogObject, token)
+      blogFormRef.current.handleToggle()
+      setBlogs(blogs => blogs.concat(created))
+    } catch (error) {
+      console.log(error)
+      makeNote('note could not be added', 'failure', 3000)
+    }
+  }
   const blogView = () => {
     return (
       <div>
@@ -50,7 +64,7 @@ const App = () => {
           <Logout setUser={setUser} /></p>
         <h2>create new</h2>
         <ToggleAble buttonLabel="create new blog" ref={createBlogRef}>
-          <MakeBlogs setBlogs={setBlogs} ref={createBlogRef}/>
+          <MakeBlogs createBlog={createBlog}/>
         </ToggleAble>
         {blogs.map(blog =>
           <Blog key={blog.id} blog={blog} updateBlogs={updateBlogs} />
