@@ -18,7 +18,7 @@ export const createBlog = async (blog, token) => {
       }
     }
   )
-  return response.headers
+  return response.data
 }
 
 export default { getAll, createBlog }

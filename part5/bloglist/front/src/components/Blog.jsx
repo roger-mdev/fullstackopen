@@ -5,6 +5,8 @@ import makeNote from '../services/note'
 const Blog = ({ blog, updateBlogs }) => {
   const [view, setView] = useState(false)
 
+  const loggedUser = JSON.parse(window.localStorage.getItem('loggedBlogUser'))
+
   const blogStyle = {
     paddingTop: 10,
     paddingLeft: 2,
@@ -33,8 +35,7 @@ const Blog = ({ blog, updateBlogs }) => {
 
   const deleteBlog = async () => {
     if (window.confirm(`Remove blog - ${blog.title} by ${blog.author}`)){
-      const loggedUserJSON = JSON.parse(window.localStorage.getItem('loggedBlogUser'))
-      const token = `Bearer ${loggedUserJSON.token}`
+      const token = `Bearer ${loggedUser.token}`
       await axios.delete(
         `/api/blogs/${blog.id}`,
         {
@@ -62,7 +63,8 @@ const Blog = ({ blog, updateBlogs }) => {
           <button onClick={likeBlog}>like</button>
         </p>
         <p>{blog.user.name}</p>
-        <button onClick={deleteBlog}>remove</button>
+        {loggedUser.username === blog.user?.username &&
+          <button onClick={deleteBlog}>remove</button>}
       </div>
 
       : <div style={blogStyle}>

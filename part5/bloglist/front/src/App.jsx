@@ -15,7 +15,6 @@ const App = () => {
   const notification = useSyncExternalStore(subscribe, getSnapshot)
 
   const createBlogRef = useRef()
-  const blogFormRef = useRef()
 
   const updateBlogs = async () => {
     const blogs = await blogServices.getAll()
@@ -48,13 +47,14 @@ const App = () => {
       const loggedUserJSON = JSON.parse(window.localStorage.getItem('loggedBlogUser'))
       const token = `Bearer ${loggedUserJSON.token}`
       const created = await blogServices.createBlog(blogObject, token)
-      blogFormRef.current.handleToggle()
+      createBlogRef.current.handleToggle()
       setBlogs(blogs => blogs.concat(created))
     } catch (error) {
       console.log(error)
       makeNote('note could not be added', 'failure', 3000)
     }
   }
+
   const blogView = () => {
     return (
       <div>
