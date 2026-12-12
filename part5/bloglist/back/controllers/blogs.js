@@ -24,6 +24,7 @@ blogsRouter.post('/', async (req, res) => {
   user.blogs = user.blogs.concat(savedBlog._id)
   await user.save()
   
+  await savedBlog.populate('user', { username: 1, name: 1})
   res.status(201).json(savedBlog)
 })
 

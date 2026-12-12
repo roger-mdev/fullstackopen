@@ -50,21 +50,25 @@ const Blog = ({ blog, updateBlogs }) => {
     }
   }
 
+  const lineHeight = {
+    lineHeight: 1.5
+  }
+
   const display = () => {
     return view
       ? <div style={blogStyle}>
-        <b>
+        <h2>
           {blog.title}: {blog.author}
-          <button onClick={updateView}>hide</button>
-        </b>
-        <p><a href={blog.url}>{blog.url}</a></p>
-        <p>
+        </h2>
+        <p style={lineHeight} >
+          <a href={blog.url}>{blog.url}</a><br/>
           likes: {blog.likes}
-          <button onClick={likeBlog}>like</button>
+          <button onClick={likeBlog}>like</button><br/>
+          Added by {blog.user.name}<br/>
+
+          {loggedUser.username === blog.user?.username &&
+            <button onClick={deleteBlog}>remove</button>}
         </p>
-        <p>{blog.user.name}</p>
-        {loggedUser.username === blog.user?.username &&
-          <button onClick={deleteBlog}>remove</button>}
       </div>
 
       : <div style={blogStyle}>

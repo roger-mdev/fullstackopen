@@ -1,4 +1,5 @@
 import { useState, useEffect, useSyncExternalStore, useRef } from 'react'
+import { Routes, Route, Link } from 'react-router-dom'
 import Blog from './components/Blog'
 import Login from './components/Login'
 import Logout from './components/Logout'
@@ -44,8 +45,8 @@ const App = () => {
 
   const createBlog = async (blogObject) => {
     try {
-      const loggedUserJSON = JSON.parse(window.localStorage.getItem('loggedBlogUser'))
-      const token = `Bearer ${loggedUserJSON.token}`
+      const loggedUser = JSON.parse(window.localStorage.getItem('loggedBlogUser'))
+      const token = `Bearer ${loggedUser.token}`
       const created = await blogServices.createBlog(blogObject, token)
       createBlogRef.current.handleToggle()
       setBlogs(blogs => blogs.concat(created))
@@ -60,12 +61,6 @@ const App = () => {
       <div>
         <h2>Blogs</h2>
         {notification.note && <Status status={notification} />}
-        <p>{user.name} logged in
-          <Logout setUser={setUser} /></p>
-        <h2>create new</h2>
-        <ToggleAble buttonLabel="create new blog" ref={createBlogRef}>
-          <MakeBlogs createBlog={createBlog}/>
-        </ToggleAble>
         {blogs.map(blog =>
           <Blog key={blog.id} blog={blog} updateBlogs={updateBlogs} />
         )}
@@ -83,11 +78,22 @@ const App = () => {
     )
   }
 
+  const padding = {
+    padding: 5
+  }
+
   return (
-    <div>
-      {!user && loginView()}
-      {user && blogView()}
-    </div>
+    <>
+      <div>
+        <Link style={padding} to='/' >blogs</Link>
+        {!user && <Link style={padding} to='/login' >login</Link> ||
+          user && <Logout setUser={setUser}/>}
+      </div>
+      <Routes>
+        <Route path='/' element={blogView()} />
+        <Route path='/login' element={loginView()} />
+      </Routes>
+    </>
   )
 }
 

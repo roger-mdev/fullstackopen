@@ -9,7 +9,7 @@ const userSchema = new mongoose.Schema({
     type: String,
   },
   username: {
-    type: String, required: true, minLength: 3,
+    type: String, required: true, minLength: 3, unique: true, 
   },
   passwordHash: {
     type: String, required: true,

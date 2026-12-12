@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import loginService from '../services/login'
+import { useNavigate } from 'react-router-dom'
 
 const Login = ({ setUser }) => {
   const [ username, setUsername ] = useState('')
   const [ password, setPassword ] = useState('')
+
+  const navigate = useNavigate()
 
   const handleLogin = async (event) => {
     event.preventDefault()
@@ -13,6 +16,7 @@ const Login = ({ setUser }) => {
         window.localStorage.setItem(
           'loggedBlogUser', JSON.stringify(user)
         )
+        navigate('/')
       }
       setUser(user)
       setUsername('')
