@@ -1,8 +1,11 @@
+import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import makeNote from '../services/note'
 
 const Blog = ({ blog, updateBlogs }) => {
   const loggedUser = JSON.parse(window.localStorage.getItem('loggedBlogUser'))
+
+  const navigate = useNavigate()
 
   const blogStyle = {
     paddingTop: 10,
@@ -38,6 +41,7 @@ const Blog = ({ blog, updateBlogs }) => {
         }
       )
       updateBlogs()
+      navigate('/')
     } else {
       makeNote('blog was not removed', 'failure', 3000)
     }

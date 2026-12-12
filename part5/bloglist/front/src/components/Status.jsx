@@ -20,11 +20,8 @@ const Status = ({ status }) => {
   }
   console.log(status)
   if (!status.note) {
-    console.log('failed the check')
     return null
   }
-  console.log('passed the check')
-  console.log(status)
   return (
     <div style={style[status.type]}>
       {status.note}
