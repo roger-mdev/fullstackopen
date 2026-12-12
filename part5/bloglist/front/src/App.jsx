@@ -1,5 +1,5 @@
 import { useState, useEffect, useSyncExternalStore, useRef } from 'react'
-import { Routes, Route, Link } from 'react-router-dom'
+import { Routes, Route, Link, useMatch } from 'react-router-dom'
 import Blog from './components/Blog'
 import Login from './components/Login'
 import Logout from './components/Logout'
@@ -17,12 +17,16 @@ const App = () => {
 
   const createBlogRef = useRef()
 
+  const match = useMatch('/blogs/:id')
+  const blog = match
+    ? blogs.find(blog => blog.id === match.params.id)
+    : null
+
   const updateBlogs = async () => {
     const blogs = await blogServices.getAll()
     const blogsSorted = blogs.sort((blogA, blogB) => {
       return blogB.likes - blogA.likes
     })
-    console.log('sorted blogs', blogsSorted)
     setBlogs(blogsSorted)
   }
 
@@ -62,7 +66,9 @@ const App = () => {
         <h2>Blogs</h2>
         {notification.note && <Status status={notification} />}
         {blogs.map(blog =>
-          <Blog key={blog.id} blog={blog} updateBlogs={updateBlogs} />
+          <Link key={blog.id} to={`/blogs/${blog.id}`} >
+            <b>{blog.title}: {blog.author}</b><br/>
+          </Link>
         )}
       </div>
     )
@@ -92,6 +98,9 @@ const App = () => {
       <Routes>
         <Route path='/' element={blogView()} />
         <Route path='/login' element={loginView()} />
+        <Route path='/blogs/:id' element={
+          <Blog blog={blog} updateBlogs={updateBlogs} />
+        } />
       </Routes>
     </>
   )

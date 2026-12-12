@@ -1,10 +1,7 @@
-import { useState } from 'react'
 import axios from 'axios'
 import makeNote from '../services/note'
 
 const Blog = ({ blog, updateBlogs }) => {
-  const [view, setView] = useState(false)
-
   const loggedUser = JSON.parse(window.localStorage.getItem('loggedBlogUser'))
 
   const blogStyle = {
@@ -13,10 +10,6 @@ const Blog = ({ blog, updateBlogs }) => {
     border: 'solid',
     borderWidth: 1,
     marginBottom: 5
-  }
-
-  const updateView = () => {
-    setView(!view)
   }
 
   const likeBlog = async () => {
@@ -54,30 +47,22 @@ const Blog = ({ blog, updateBlogs }) => {
     lineHeight: 1.5
   }
 
-  const display = () => {
-    return view
-      ? <div style={blogStyle}>
-        <h2>
-          {blog.title}: {blog.author}
-        </h2>
-        <p style={lineHeight} >
-          <a href={blog.url}>{blog.url}</a><br/>
-          likes: {blog.likes}
-          <button onClick={likeBlog}>like</button><br/>
-          Added by {blog.user.name}<br/>
-
-          {loggedUser.username === blog.user?.username &&
-            <button onClick={deleteBlog}>remove</button>}
-        </p>
-      </div>
-
-      : <div style={blogStyle}>
-        <b>{blog.title}: {blog.author} <button onClick={updateView}>view</button></b>
-      </div>
-  }
-
   return (
-    display()
+    <div style={blogStyle}>
+      <h2>
+        {blog.title}: {blog.author}
+      </h2>
+      <p style={lineHeight} >
+        <a href={blog.url}>{blog.url}</a><br/>
+        likes: {blog.likes}
+        {loggedUser &&
+          <button onClick={likeBlog}>like</button>}<br/>
+        Added by {blog.user.name}<br/>
+
+        {loggedUser?.username === blog.user?.username &&
+          <button onClick={deleteBlog}>remove</button>}
+      </p>
+    </div>
   )
 }
 
