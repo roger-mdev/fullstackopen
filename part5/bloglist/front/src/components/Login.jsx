@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import loginService from '../services/login'
 import { useNavigate } from 'react-router-dom'
+import { TextField, Button } from '@mui/material'
 
 const Login = ({ setUser }) => {
   const [ username, setUsername ] = useState('')
@@ -30,28 +31,23 @@ const Login = ({ setUser }) => {
     <div>
       <form onSubmit={handleLogin}>
         <div>
-          <label>
-            username
-            <input
-              autoComplete="username"
-              type="text"
-              value={username}
-              onChange={({ target }) => setUsername(target.value)}
-            />
-          </label>
+          <TextField
+            autoComplete="username"
+            label='username'
+            value={username}
+            onChange={({ target }) => setUsername(target.value)}
+          />
         </div>
         <div>
-          <label>
-            password
-            <input
-              autoComplete="current-password"
-              type="password"
-              value={password}
-              onChange={({ target }) => setPassword(target.value)}
-            />
-          </label>
+          <TextField
+            autoComplete="current-password"
+            label='password'
+            type='password'
+            value={password}
+            onChange={({ target }) => setPassword(target.value)}
+          />
         </div>
-        <button type="submit">login</button>
+        <Button type="submit" variant='contained' style={{ marginTop: 10 }}>login</Button>
       </form>
     </div>
   )
