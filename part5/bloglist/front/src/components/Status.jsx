@@ -1,3 +1,5 @@
+import { Alert } from '@mui/material'
+
 const Status = ({ status }) => {
   const baseStyle = {
     background: 'lightgrey',
@@ -23,9 +25,9 @@ const Status = ({ status }) => {
     return null
   }
   return (
-    <div style={style[status.type]}>
+    <Alert style ={style[status.type]}>
       {status.note}
-    </div>
+    </Alert>
   )
 }
 

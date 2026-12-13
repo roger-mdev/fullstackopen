@@ -1,6 +1,15 @@
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import makeNote from '../services/note'
+import {
+  Card,
+  CardContent,
+  CardActions,
+  Typography,
+  Button,
+  Link,
+  Stack,
+} from '@mui/material'
 
 const Blog = ({ blog, updateBlogs }) => {
   const loggedUser = JSON.parse(window.localStorage.getItem('loggedBlogUser'))
@@ -52,21 +61,48 @@ const Blog = ({ blog, updateBlogs }) => {
   }
 
   return (
-    <div style={blogStyle}>
-      <h2>
-        {blog.title}: {blog.author}
-      </h2>
-      <p style={lineHeight} >
-        <a href={blog.url}>{blog.url}</a><br/>
-        likes: {blog.likes}
-        {loggedUser &&
-          <button onClick={likeBlog}>like</button>}<br/>
-        Added by {blog.user.name}<br/>
+    <Card variant="outlined" sx={{ mb: 2 }}>
+      <CardContent>
+        <Typography variant="h6" component="h2">
+          {blog.title}
+        </Typography>
+        <Typography variant="subtitle2" color="text.secondary" gutterBottom>
+          by {blog.author}
+        </Typography>
 
-        {loggedUser?.username === blog.user.username &&
-          <button onClick={deleteBlog}>remove</button>}
-      </p>
-    </div>
+        <Link href={blog.url} target="_blank" rel="noopener" underline="hover" sx={{ wordBreak: 'break-all' }}>
+          {blog.url}
+        </Link>
+
+        <Typography variant="body2" sx={{ mt: 1 }}>
+          {blog.likes} likes · Added by {blog.user.name}
+        </Typography>
+      </CardContent>
+
+      <CardActions sx={{ px: 2, pb: 2 }}>
+        <Stack direction="row" spacing={1}>
+          {loggedUser && (
+            <Button
+              size="small"
+              variant="contained"
+              onClick={likeBlog}
+            >
+              Like
+            </Button>
+          )}
+          {loggedUser?.username === blog.user.username && (
+            <Button
+              size="small"
+              variant="outlined"
+              color="error"
+              onClick={deleteBlog}
+            >
+              Remove
+            </Button>
+          )}
+        </Stack>
+      </CardActions>
+    </Card>
   )
 }
 

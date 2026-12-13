@@ -8,6 +8,7 @@ import blogServices from './services/blogs'
 import makeNote from './services/note'
 import Status from './components/Status'
 import { subscribe, getSnapshot, } from './services/note'
+import { AppBar, Toolbar, Button } from '@mui/material'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -80,18 +81,16 @@ const App = () => {
     )
   }
 
-  const padding = {
-    padding: 5
-  }
-
   return (
     <>
-      <div>
-        <Link style={padding} to='/' >blogs</Link>
-        {user && <Link state={padding} to={'/create'}>new blog</Link>}
-        {!user && <Link style={padding} to='/login' >login</Link> ||
-          user && <Logout setUser={setUser}/>}
-      </div>
+      <AppBar position='static'>
+        <Toolbar>
+          <Button color='inherit' component={Link} to='/' >blogs</Button>
+          {user && <Button color='inherit' component={Link} to={'/create'}>new blog</Button>}
+          {!user && <Button color='inherit'component={Link} to='/login' >login</Button> ||
+            user && <Button color='inherit' component={Logout} setUser={setUser}></Button>}
+        </Toolbar>
+      </AppBar>
       <Routes>
         <Route path='/' element={blogView()} />
         <Route path='/login' element={loginView()} />
