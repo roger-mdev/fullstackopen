@@ -63,7 +63,7 @@ const Blog = ({ blog, updateBlogs }) => {
           <button onClick={likeBlog}>like</button>}<br/>
         Added by {blog.user.name}<br/>
 
-        {loggedUser?.username === blog.user?.username &&
+        {loggedUser?.username === blog.user.username &&
           <button onClick={deleteBlog}>remove</button>}
       </p>
     </div>

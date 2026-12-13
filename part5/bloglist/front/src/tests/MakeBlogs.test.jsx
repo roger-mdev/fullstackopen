@@ -1,12 +1,17 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import MakeBlogs from '../components/MakeBlogs'
+import { MemoryRouter } from 'react-router-dom'
 
 test('calls createBlog with the right details when a blog is created', async () => {
   const handleMock = vi.fn()
   const user = userEvent.setup()
 
-  render(<MakeBlogs createBlog={handleMock} />)
+  render(
+    <MemoryRouter>
+      <MakeBlogs createBlog={handleMock} />
+    </MemoryRouter>
+  )
 
   await user.type(screen.getByLabelText('title:'), 'Testing forms')
   await user.type(screen.getByLabelText('author:'), 'Jane Doe')
